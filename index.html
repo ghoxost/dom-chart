@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive Shopping Cart</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f7fafc;
+      }
+      .item-card {
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
+        transition: transform 0.2s ease-in-out;
+      }
+      .item-card:hover {
+        transform: translateY(-5px);
+      }
+      .heart-btn {
+        color: #d1d5db;
+        transition: color 0.3s ease-in-out, transform 0.1s ease-in-out;
+      }
+      .heart-btn.liked {
+        color: #ef4444;
+      }
+      .heart-btn:hover {
+        transform: scale(1.1);
+      }
+      .delete-btn:hover .fa-trash-alt {
+        color: #ef4444;
+      }
+      .quantity-btn {
+        transition: background-color 0.2s ease-in-out;
+      }
+      .quantity-btn:hover {
+        background-color: #e5e7eb;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100 flex flex-col items-center py-10 min-h-screen">
+    <div class="container mx-auto px-4 md:px-6 max-w-4xl">
+      <h1 class="text-4xl md:text-5xl font-bold text-gray-800 text-center mb-8">
+        Shopping Cart
+      </h1>
+      <div id="cart-items" class="space-y-6">
+        <div
+          class="item-card bg-white rounded-lg p-6 flex flex-col md:flex-row items-center space-y-4 md:space-y-0 md:space-x-6"
+          data-price="20"
+        >
+          <img
+            src="https://placehold.co/120x120/E2E8F0/1A202C?text=T-shirt"
+            alt="Product Image"
+            class="w-24 h-24 rounded-lg object-cover"
+          />
+          <div class="flex-1 text-center md:text-left">
+            <h2 class="text-xl font-semibold text-gray-900">Stylish T-shirt</h2>
+            <p class="text-gray-500">A comfortable and classic T-shirt.</p>
+          </div>
+          <div
+            class="flex items-center space-x-3 text-gray-700 font-medium text-lg"
+          >
+            <span>$</span>
+            <span class="item-price">20</span>
+          </div>
+          <div class="flex items-center space-x-2">
+            <button
+              class="quantity-btn decrease-btn bg-gray-200 text-gray-700 rounded-full w-8 h-8 flex items-center justify-center font-bold text-lg"
+            >
+              -
+            </button>
+            <input
+              type="text"
+              class="quantity-input w-12 text-center border border-gray-300 rounded-lg py-1 px-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              value="1"
+              readonly
+            />
+            <button
+              class="quantity-btn increase-btn bg-gray-200 text-gray-700 rounded-full w-8 h-8 flex items-center justify-center font-bold text-lg"
+            >
+              +
+            </button>
+          </div>
+          <div class="flex items-center space-x-4">
+            <button class="heart-btn text-2xl focus:outline-none">
+              <i class="fas fa-heart"></i>
+            </button>
+            <button
+              class="delete-btn text-xl text-gray-400 hover:text-red-500 focus:outline-none"
+            >
+              <i class="fas fa-trash-alt"></i>
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="item-card bg-white rounded-lg p-6 flex flex-col md:flex-row items-center space-y-4 md:space-y-0 md:space-x-6"
+          data-price="50"
+        >
+          <img
+            src="https://placehold.co/120x120/E2E8F0/1A202C?text=Hoodie"
+            alt="Product Image"
+            class="w-24 h-24 rounded-lg object-cover"
+          />
+          <div class="flex-1 text-center md:text-left">
+            <h2 class="text-xl font-semibold text-gray-900">Comfy Hoodie</h2>
+            <p class="text-gray-500">A warm and cozy hoodie for winter.</p>
+          </div>
+          <div
+            class="flex items-center space-x-3 text-gray-700 font-medium text-lg"
+          >
+            <span>$</span>
+            <span class="item-price">50</span>
+          </div>
+          <div class="flex items-center space-x-2">
+            <button
+              class="quantity-btn decrease-btn bg-gray-200 text-gray-700 rounded-full w-8 h-8 flex items-center justify-center font-bold text-lg"
+            >
+              -
+            </button>
+            <input
+              type="text"
+              class="quantity-input w-12 text-center border border-gray-300 rounded-lg py-1 px-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              value="1"
+              readonly
+            />
+            <button
+              class="quantity-btn increase-btn bg-gray-200 text-gray-700 rounded-full w-8 h-8 flex items-center justify-center font-bold text-lg"
+            >
+              +
+            </button>
+          </div>
+          <div class="flex items-center space-x-4">
+            <button class="heart-btn text-2xl focus:outline-none">
+              <i class="fas fa-heart"></i>
+            </button>
+            <button
+              class="delete-btn text-xl text-gray-400 hover:text-red-500 focus:outline-none"
+            >
+              <i class="fas fa-trash-alt"></i>
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="item-card bg-white rounded-lg p-6 flex flex-col md:flex-row items-center space-y-4 md:space-y-0 md:space-x-6"
+          data-price="15"
+        >
+          <img
+            src="https://placehold.co/120x120/E2E8F0/1A202C?text=Cap"
+            alt="Product Image"
+            class="w-24 h-24 rounded-lg object-cover"
+          />
+          <div class="flex-1 text-center md:text-left">
+            <h2 class="text-xl font-semibold text-gray-900">Stylish Cap</h2>
+            <p class="text-gray-500">A stylish cap to complete your look.</p>
+          </div>
+          <div
+            class="flex items-center space-x-3 text-gray-700 font-medium text-lg"
+          >
+            <span>$</span>
+            <span class="item-price">15</span>
+          </div>
+          <div class="flex items-center space-x-2">
+            <button
+              class="quantity-btn decrease-btn bg-gray-200 text-gray-700 rounded-full w-8 h-8 flex items-center justify-center font-bold text-lg"
+            >
+              -
+            </button>
+            <input
+              type="text"
+              class="quantity-input w-12 text-center border border-gray-300 rounded-lg py-1 px-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              value="1"
+              readonly
+            />
+            <button
+              class="quantity-btn increase-btn bg-gray-200 text-gray-700 rounded-full w-8 h-8 flex items-center justify-center font-bold text-lg"
+            >
+              +
+            </button>
+          </div>
+          <div class="flex items-center space-x-4">
+            <button class="heart-btn text-2xl focus:outline-none">
+              <i class="fas fa-heart"></i>
+            </button>
+            <button
+              class="delete-btn text-xl text-gray-400 hover:text-red-500 focus:outline-none"
+            >
+              <i class="fas fa-trash-alt"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="total-section bg-white rounded-lg p-6 mt-6 flex justify-between items-center border-t border-gray-200"
+      >
+        <span class="text-2xl font-bold text-gray-800">Total Price:</span>
+        <div class="flex items-center text-3xl font-bold text-gray-900">
+          <span>$</span>
+          <span id="total-price">0</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const cartContainer = document.getElementById("cart-items");
+        const totalPriceSpan = document.getElementById("total-price");
+
+        function updateTotal() {
+          let total = 0;
+          const allItems = cartContainer.querySelectorAll(".item-card");
+          allItems.forEach((item) => {
+            const price = parseFloat(item.dataset.price);
+            const quantity = parseInt(
+              item.querySelector(".quantity-input").value,
+              10
+            );
+            total += price * quantity;
+          });
+          totalPriceSpan.textContent = total.toFixed(2);
+        }
+
+        cartContainer.addEventListener("click", (event) => {
+          const target = event.target;
+          const itemCard = target.closest(".item-card");
+          if (!itemCard) return;
+
+          if (target.closest(".increase-btn")) {
+            const quantityInput = itemCard.querySelector(".quantity-input");
+            let quantity = parseInt(quantityInput.value, 10);
+            quantityInput.value = quantity + 1;
+            updateTotal();
+          }
+
+          if (target.closest(".decrease-btn")) {
+            const quantityInput = itemCard.querySelector(".quantity-input");
+            let quantity = parseInt(quantityInput.value, 10);
+            if (quantity > 1) {
+              quantityInput.value = quantity - 1;
+              updateTotal();
+            }
+          }
+
+          if (target.closest(".delete-btn")) {
+            itemCard.remove();
+            updateTotal();
+          }
+
+          if (target.closest(".heart-btn")) {
+            const heartBtn = target.closest(".heart-btn");
+            heartBtn.classList.toggle("liked");
+          }
+        });
+
+        updateTotal();
+      });
+    </script>
+  </body>
+</html>
